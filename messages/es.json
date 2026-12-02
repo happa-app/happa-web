@@ -726,7 +726,9 @@
     "markPending": "Volver a poner {name} por comprar",
     "remove": "Quitar {name} de la lista",
     "share": "Pedir en casa",
-    "shareTo": "Pedir en {name}",
+    "shareItem": "Pedir {item} en casa",
+    "shareItemTo": "Pedir {item} en {name}",
+    "cancel": "Cancelar",
     "shared": "Enviado a {name}",
     "errors": {
       "nameRequired": "Escribe qué hace falta",

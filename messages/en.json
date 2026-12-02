@@ -726,7 +726,9 @@
     "markPending": "Put {name} back on the list",
     "remove": "Remove {name} from the list",
     "share": "Request for home",
-    "shareTo": "Request in {name}",
+    "shareItem": "Request {item} for home",
+    "shareItemTo": "Request {item} in {name}",
+    "cancel": "Cancel",
     "shared": "Sent to {name}",
     "errors": {
       "nameRequired": "Write what's needed",
