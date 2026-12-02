@@ -111,6 +111,7 @@ export function ShoppingList({
             <button
               type="button"
               className={styles.textButton}
+              title={shareTargets.length === 1 ? t("shareTo", { name: shareTargets[0].name }) : undefined}
               aria-expanded={shareTargets.length > 1 ? shareOpenFor === item.id : undefined}
               onClick={() =>
                 shareTargets.length === 1

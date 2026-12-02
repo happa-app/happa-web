@@ -235,8 +235,16 @@
   box-shadow: var(--focus-ring);
 }
 
+/* Con un nombre de hogar largo («Pedir en …») el botón no puede comerse la fila: si no, el
+   nombre del artículo se queda sin ancho y sale letra a letra. Se encoge hasta el 45 % y corta
+   con «…» (el texto completo sigue en el title y para los lectores de pantalla). */
 .textButton {
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   padding: var(--space-2);
   border: 0;
   background: transparent;
@@ -266,6 +274,8 @@
 }
 
 .chip {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   padding: var(--space-2) var(--space-3);
   border: 1.5px solid var(--color-brand-strong);
   border-radius: 999px;
