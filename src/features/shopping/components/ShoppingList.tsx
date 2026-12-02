@@ -1,13 +1,14 @@
 "use client";
 // Lista de la compra en vivo: añadir, marcar como comprado, borrar y (en la personal) pedir en casa.
 import { useTranslations } from "next-intl";
-import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { Alert } from "@/components/ui/Alert";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Section } from "@/components/ui/Section";
 import { useShoppingList } from "../hooks/useShoppingList";
 import { MAX_QUANTITY } from "../schemas";
 import { canEditItem, shownQuantity } from "../rules";
+import { ShareSheet } from "./ShareSheet";
 import type { ShareTarget, ShoppingItem, ShoppingScope } from "../types";
 import styles from "./ShoppingList.module.css";
 
@@ -38,15 +39,35 @@ export function ShoppingList({
   );
   const [name, setName] = useState("");
   const [quantity, setQuantity] = useState("");
-  const [shareOpenFor, setShareOpenFor] = useState<string | null>(null);
+  // Id del producto con la hoja de "pedir en casa" abierta (solo con dos hogares o más)
+  const [sheetItemId, setSheetItemId] = useState<string | null>(null);
   const [sharedTo, setSharedTo] = useState<string | null>(null);
   const nameInput = useRef<HTMLInputElement>(null);
+  const statusRef = useRef<HTMLParagraphElement>(null);
+  // Se acaba de pedir un producto: su fila desaparece y con ella el botón que tenía el foco.
+  // Lo pasamos al aviso "Enviado a…", que los lectores de pantalla leen (al campo de texto no,
+  // que en el móvil abriría el teclado). Va en un efecto sin lista de dependencias, que se
+  // ejecuta después de cada pintado: hasta entonces el aviso está vacío y oculto, y no se
+  // puede enfocar. Corre después del efecto de la hoja que la cierra, así que gana al foco
+  // que el <dialog> intenta devolver al botón.
+  const justShared = useRef(false);
+  useEffect(() => {
+    if (justShared.current && sharedTo) {
+      justShared.current = false;
+      statusRef.current?.focus();
+    }
+  });
 
   const isHousehold = scope.type === "household";
   const pendingItems = items.filter((i) => !i.checkedAt);
   const boughtItems = items
     .filter((i) => i.checkedAt)
     .sort((a, b) => (b.checkedAt ?? "").localeCompare(a.checkedAt ?? ""));
+
+  // El producto se busca en la lista en vivo: si alguien lo compra o lo borra con la hoja
+  // abierta, deja de estar y la hoja se cierra sola. También si te quedas con un solo hogar.
+  const sheetItem =
+    shareTargets.length > 1 ? (pendingItems.find((i) => i.id === sheetItemId) ?? null) : null;
 
   const canEdit = (item: ShoppingItem) => canEditItem(item, currentUserId, canManageAll);
   const clearable = boughtItems.filter((i) => canEdit(i) && !i.pending);
@@ -63,10 +84,17 @@ export function ShoppingList({
   }
 
   async function onShare(item: ShoppingItem, target: ShareTarget) {
-    setShareOpenFor(null);
+    setSheetItemId(null);
     setSharedTo(target.name);
+    justShared.current = true;
     await share(item, target.id);
   }
+
+  // Texto del icono para lectores de pantalla (y al pasar el ratón)
+  const shareLabel = (item: ShoppingItem) =>
+    shareTargets.length === 1
+      ? t("shareItemTo", { item: item.name, name: shareTargets[0].name })
+      : t("shareItem", { item: item.name });
 
   function onClearBought() {
     if (window.confirm(t("clearBoughtConfirm"))) void clearChecked(clearable);
@@ -108,18 +136,22 @@ export function ShoppingList({
             {isHousehold && item.requestedBy ? <span className={styles.meta}>{requester}</span> : null}
           </div>
           {!isHousehold && !checked && shareTargets.length > 0 && editable ? (
+            // Con un hogar se pide directamente; con varios se abre la hoja para elegir
             <button
               type="button"
-              className={styles.textButton}
-              title={shareTargets.length === 1 ? t("shareTo", { name: shareTargets[0].name }) : undefined}
-              aria-expanded={shareTargets.length > 1 ? shareOpenFor === item.id : undefined}
+              className={styles.iconButton}
+              aria-label={shareLabel(item)}
+              title={shareLabel(item)}
+              aria-haspopup={shareTargets.length > 1 ? "dialog" : undefined}
               onClick={() =>
-                shareTargets.length === 1
-                  ? void onShare(item, shareTargets[0])
-                  : setShareOpenFor(shareOpenFor === item.id ? null : item.id)
+                shareTargets.length === 1 ? void onShare(item, shareTargets[0]) : setSheetItemId(item.id)
               }
             >
-              {shareTargets.length === 1 ? t("shareTo", { name: shareTargets[0].name }) : t("share")}
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M3.5 11 12 4l8.5 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M5.5 9.5V20h7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M15 17h6m-2.5-2.5L21 17l-2.5 2.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </button>
           ) : null}
           {editable ? (
@@ -133,15 +165,6 @@ export function ShoppingList({
             </button>
           ) : null}
         </div>
-        {shareOpenFor === item.id ? (
-          <div className={styles.shareTargets}>
-            {shareTargets.map((target) => (
-              <button key={target.id} type="button" className={styles.chip} onClick={() => void onShare(item, target)}>
-                {t("shareTo", { name: target.name })}
-              </button>
-            ))}
-          </div>
-        ) : null}
       </li>
     );
   };
@@ -192,7 +215,7 @@ export function ShoppingList({
       </form>
 
       {error ? <Alert tone="error">{t(`errors.${error}`)}</Alert> : null}
-      <p className={styles.status} role="status" aria-live="polite">
+      <p ref={statusRef} tabIndex={-1} className={styles.status} role="status" aria-live="polite">
         {sharedTo ? t("shared", { name: sharedTo }) : ""}
       </p>
 
@@ -222,6 +245,15 @@ export function ShoppingList({
           ) : null}
           <ul className={styles.list}>{boughtItems.map(renderItem)}</ul>
         </Section>
+      ) : null}
+
+      {shareTargets.length > 1 ? (
+        <ShareSheet
+          item={sheetItem}
+          targets={shareTargets}
+          onPick={(item, target) => void onShare(item, target)}
+          onClose={() => setSheetItemId(null)}
+        />
       ) : null}
     </div>
   );

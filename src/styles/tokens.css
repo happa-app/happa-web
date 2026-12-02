@@ -31,6 +31,8 @@
   /* Texto encima de los rellenos de aviso: el oscuro no llega a 4,5:1 sobre el naranja ni el rojo del tema claro */
   --color-on-owe: #fff;
   --color-on-error: #fff;
+  /* Fondo oscurecido detrás de una hoja o un diálogo (::backdrop) */
+  --color-backdrop: rgb(18 57 63 / 45%);
   /* Verde claro: post-it y aviso "por confirmar" */
   --color-note: #bfe0c8;
   --color-note-ink: #173d27;
@@ -110,6 +112,7 @@
   --color-on-accent: #0f1414;
   --color-on-owe: #0f1414;
   --color-on-error: #0f1414;
+  --color-backdrop: rgb(0 0 0 / 60%);
   --color-note: #69ae7e;
   --color-note-ink: #0f1414;
   --color-rule: #3a3d3d;

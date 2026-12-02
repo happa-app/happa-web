@@ -235,16 +235,8 @@
   box-shadow: var(--focus-ring);
 }
 
-/* Con un nombre de hogar largo («Pedir en …») el botón no puede comerse la fila: si no, el
-   nombre del artículo se queda sin ancho y sale letra a letra. Se encoge hasta el 45 % y corta
-   con «…» (el texto completo sigue en el title y para los lectores de pantalla). */
 .textButton {
-  flex-shrink: 1;
-  min-width: 0;
-  max-width: 45%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  flex-shrink: 0;
   padding: var(--space-2);
   border: 0;
   background: transparent;
@@ -265,36 +257,28 @@
   box-shadow: var(--focus-ring);
 }
 
-/* Compartir (lista personal): píldoras con borde; al elegir una se rellena */
-.shareTargets {
+/* Pedir en casa (lista personal): icono junto a la × de quitar */
+.iconButton {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  padding: 0 0 var(--space-3) calc(26px + var(--space-3));
-}
-
-.chip {
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  padding: var(--space-2) var(--space-3);
-  border: 1.5px solid var(--color-brand-strong);
-  border-radius: 999px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  /* Pegado a la ×: el gap de la fila los separaría demasiado */
+  margin-right: calc(-1 * var(--space-3));
+  border: 0;
+  border-radius: 50%;
   background: transparent;
   color: var(--color-brand-strong);
-  font: inherit;
-  font-size: var(--text-sm);
-  font-weight: 700;
   cursor: pointer;
 }
 
-.chip:hover,
-.chip:active {
-  border-color: var(--color-fill);
-  background: var(--color-fill);
-  color: var(--color-on-accent);
+.iconButton:hover {
+  background: var(--color-brand-soft);
 }
 
-.chip:focus-visible {
+.iconButton:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }
