@@ -8,7 +8,6 @@
 import { timingSafeEqual } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { env } from "@/lib/env";
-import { getPushConfig } from "@/lib/push/config";
 import { dispatchPush } from "@/lib/push/dispatch";
 
 // Que se ejecute en cada llamada (sin caché)
@@ -26,13 +25,15 @@ function isCronRequest(request: Request): boolean {
 export async function GET(request: Request) {
   if (!isCronRequest(request)) return Response.json({ ok: false }, { status: 401 });
 
-  const config = getPushConfig();
-  if (!config) return Response.json({ ok: false, reason: "push not configured" }, { status: 503 });
+  // Para crear los avisos basta el secreto; sin el resto de claves de push se ven solo en la campana
+  // (dispatchPush no envía nada si faltan)
+  const secret = process.env.PUSH_DISPATCH_SECRET ?? "";
+  if (!secret) return Response.json({ ok: false, reason: "push secret not configured" }, { status: 503 });
 
   const supabase = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_ANON_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
-  const { data: created, error } = await supabase.rpc("chores_morning", { p_secret: config.secret });
+  const { data: created, error } = await supabase.rpc("chores_morning", { p_secret: secret });
   if (error) {
     console.error("[cron tareas] no se pudieron crear los avisos:", error.message);
     return Response.json({ ok: false }, { status: 500 });

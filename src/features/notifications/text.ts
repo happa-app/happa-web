@@ -17,9 +17,10 @@ function day(isoDate: string | undefined, locale: string): string {
   );
 }
 
-// ["Baño", "Basura"] → "«Baño» y «Basura»" ("" si no hay ninguna)
+// ["Baño", "Basura"] → "«Baño» y «Basura»" / "“Baño” and “Basura”" ("" si no hay ninguna)
 function titles(list: string[] | undefined, locale: string): string {
-  return new Intl.ListFormat(locale, { type: "conjunction" }).format((list ?? []).map((title) => `«${title}»`));
+  const [open, close] = locale === "en" ? ["“", "”"] : ["«", "»"];
+  return new Intl.ListFormat(locale, { type: "conjunction" }).format((list ?? []).map((title) => `${open}${title}${close}`));
 }
 
 // someone: cómo llamar a quien lo hizo si no se sabe (cuenta borrada)
@@ -72,11 +73,14 @@ export function notificationPhrase(
         remindMonth: d.remind_month,
         overdue: d.overdue,
       };
-      const values: Record<string, string> = {};
+      const values: Record<string, string | number> = {};
       for (const [name, list] of Object.entries(groups)) {
         values[name] = titles(list, locale);
+        // today → hasToday, remindWeek → hasRemindWeek...
         values[`has${name[0].toUpperCase()}${name.slice(1)}`] = list?.length ? "true" : "false";
       }
+      // «Se te quedó» / «Se te quedaron»
+      values.overdueCount = d.overdue?.length ?? 0;
       return { key, values };
     }
   }
