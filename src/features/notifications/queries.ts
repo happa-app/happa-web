@@ -1,6 +1,6 @@
 // Lecturas de avisos para las páginas (en el servidor). RLS ya filtra: cada uno ve solo los suyos.
 import { createClient } from "@/lib/supabase/server";
-import { NOTIFICATION_CATEGORIES, type AppNotification, type NotificationData, type NotificationPreferences, type NotificationType } from "./types";
+import { NOTIFICATION_CATEGORIES, type AppNotification, type ChoreReminderLevel, type NotificationData, type NotificationPreferences, type NotificationType } from "./types";
 
 type NotificationRow = {
   id: string;
@@ -43,6 +43,14 @@ export async function getPreferences(): Promise<NotificationPreferences> {
     preferences[row.category] = row.push;
   }
   return preferences;
+}
+
+// Cuántos avisos de tareas de la mañana quieres (sin elegir = todos)
+export async function getChoreReminderLevel(): Promise<ChoreReminderLevel> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("chore_reminder_settings").select("level").maybeSingle();
+  if (error) throw error;
+  return data?.level ?? "all";
 }
 
 // Una ruta de un aviso tuyo (para abrirlo). null si no existe o no es tuyo.

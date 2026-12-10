@@ -1,7 +1,7 @@
-// Página /avisos/ajustes: activar los avisos en este móvil y elegir qué tipos llegan.
+// Página /avisos/ajustes: activar los avisos en este móvil, elegir qué tipos llegan y cuántos avisos de tareas.
 import { getLocale, getTranslations } from "next-intl/server";
 import { DevicePush, PreferencesForm } from "@/features/notifications";
-import { getPreferences } from "@/features/notifications/server";
+import { getChoreReminderLevel, getPreferences } from "@/features/notifications/server";
 import { Link, redirect } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import styles from "../../page.module.css";
@@ -15,7 +15,7 @@ export default async function NotificationSettingsPage() {
     return redirect({ href: "/login", locale: await getLocale() });
   }
 
-  const preferences = await getPreferences();
+  const [preferences, choreReminders] = await Promise.all([getPreferences(), getChoreReminderLevel()]);
 
   return (
     <>
@@ -27,7 +27,7 @@ export default async function NotificationSettingsPage() {
         <p className={styles.subtitle}>{t("settings.subtitle")}</p>
       </section>
       <DevicePush />
-      <PreferencesForm preferences={preferences} />
+      <PreferencesForm preferences={preferences} choreReminders={choreReminders} />
     </>
   );
 }

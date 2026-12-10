@@ -1459,9 +1459,19 @@
     },
     "settings": {
       "title": "Ajustes de avisos",
-      "subtitle": "Elige qué te llega al móvil. En la app siempre verás todos los avisos.",
+      "subtitle": "Elige qué te llega al móvil y cuántos avisos de tareas quieres cada mañana.",
       "categoriesTitle": "Qué te llega al móvil",
       "categoriesHint": "Vale para todos los dispositivos donde tengas los avisos activados.",
+      "choreRemindersTitle": "Avisos de lo que te toca",
+      "choreRemindersHint": "Cada mañana, con tus tareas del día, de la semana o del mes. En la app y en el móvil.",
+      "choreReminderLevels": {
+        "all": "Todos",
+        "allHint": "El aviso, los «no te olvides» y las que se quedaron sin hacer",
+        "due": "Solo el aviso",
+        "dueHint": "El del día, el de la semana o el del mes",
+        "none": "Ninguno",
+        "noneHint": "Tus tareas siguen en Inicio"
+      },
       "save": "Guardar",
       "saving": "Guardando…",
       "saved": "Guardado"

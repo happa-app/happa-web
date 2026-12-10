@@ -55,5 +55,10 @@ export type AppNotification = {
 
 export type NotificationPreferences = Record<NotificationCategory, boolean>;
 
+// Cuántos avisos de tareas de la mañana quieres (migración 33): todos (aviso, recordatorios y atrasadas),
+// solo el aviso o ninguno
+export const CHORE_REMINDER_LEVELS = ["all", "due", "none"] as const;
+export type ChoreReminderLevel = (typeof CHORE_REMINDER_LEVELS)[number];
+
 export type NotificationsActionState = { status: "idle" | "done" | "error" };
 export const initialNotificationsActionState: NotificationsActionState = { status: "idle" };

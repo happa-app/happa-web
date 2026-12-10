@@ -1459,9 +1459,19 @@
     },
     "settings": {
       "title": "Notification settings",
-      "subtitle": "Choose what reaches your phone. In the app you'll always see every notification.",
+      "subtitle": "Choose what reaches your phone and how many chore reminders you get each morning.",
       "categoriesTitle": "What reaches your phone",
       "categoriesHint": "Applies to every device where you've turned notifications on.",
+      "choreRemindersTitle": "Reminders about your chores",
+      "choreRemindersHint": "Every morning, with your chores for the day, week or month. In the app and on your phone.",
+      "choreReminderLevels": {
+        "all": "All",
+        "allHint": "The heads-up, the “don't forget” reminders and the ones left undone",
+        "due": "Just the heads-up",
+        "dueHint": "The one for the day, the week or the month",
+        "none": "None",
+        "noneHint": "Your chores are still on Home"
+      },
       "save": "Save",
       "saving": "Saving…",
       "saved": "Saved"
