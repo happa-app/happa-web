@@ -41,6 +41,7 @@ create table private.chore_redo_log (
 );
 create index chore_redo_log_idx on private.chore_redo_log (txid, chore_id);
 revoke all on private.chore_redo_log from public, anon, authenticated;
+alter table private.chore_redo_log enable row level security;
 
 -- Como en la migración 31, más el apunte de lo que se borra
 create or replace function public.chore_reset_from(p_chore uuid, p_from date) returns void
@@ -76,28 +77,34 @@ end $$;
 -- Un día creado de nuevo al rehacer los turnos: si es de alguien que no lo tenía, se le avisa. Solo dentro
 -- de lo rehecho (los días nuevos del final, que salen al pasar los días, no avisan). Los días se crean en
 -- orden, así que el primero que le entra es el que sale en el aviso (los siguientes no repiten: dedupe).
+-- Un fallo aquí nunca impide crear los días: se queda en un aviso en el registro.
 create function public.chores_redone_notify() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare
   v_title text;
 begin
   if new.assignee_id is null or new.manual then return null; end if;
-  if not exists (select 1 from private.chore_redo_log l
-                 where l.txid = txid_current() and l.chore_id = new.chore_id and l.due_on >= new.due_on) then
-    return null;
-  end if;
-  if exists (select 1 from private.chore_redo_log l
-             where l.txid = txid_current() and l.chore_id = new.chore_id and l.due_on = new.due_on
-               and l.assignee_id = new.assignee_id) then
-    return null;
-  end if;
-  select title into v_title from public.chores where id = new.chore_id and assignment = 'rotation';
-  if v_title is null then return null; end if;
+  begin
+    if not exists (select 1 from private.chore_redo_log l
+                   where l.txid = txid_current() and l.chore_id = new.chore_id and l.due_on >= new.due_on) then
+      return null;
+    end if;
+    if exists (select 1 from private.chore_redo_log l
+               where l.txid = txid_current() and l.chore_id = new.chore_id and l.due_on = new.due_on
+                 and l.assignee_id = new.assignee_id) then
+      return null;
+    end if;
+    select title into v_title from public.chores where id = new.chore_id and assignment = 'rotation';
+    if v_title is null then return null; end if;
 
-  perform public.notify(new.assignee_id, new.household_id, 'chore_turns_redone', (select auth.uid()), new.chore_id,
-    jsonb_build_object('title', v_title, 'due_on', new.due_on, 'due_by', new.due_by),
-    '/hogar/' || new.household_id || '/tareas/dia/' || new.id,
-    'chore-redo:' || new.chore_id || ':' || txid_current());
+    -- A la lista de tareas (el día concreto puede desaparecer si los turnos se rehacen otra vez)
+    perform public.notify(new.assignee_id, new.household_id, 'chore_turns_redone', (select auth.uid()), new.chore_id,
+      jsonb_build_object('title', v_title, 'due_on', new.due_on, 'due_by', new.due_by),
+      '/hogar/' || new.household_id || '/tareas',
+      'chore-redo:' || new.chore_id || ':' || txid_current());
+  exception when others then
+    raise warning 'chores_redone_notify: sin aviso para el día %: %', new.id, sqlerrm;
+  end;
   return null;
 end $$;
 
