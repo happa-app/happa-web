@@ -219,8 +219,8 @@ provider = "turnstile"
 secret = "1x0000000000000000000000000000000AA"
 
 [auth.email]
-# Allow/disallow new user signups via email to your project.
-enable_signup = true
+# Allow/disallow the email provider (sign up and sign in). Was enable_signup (deprecated in CLI v4).
+enabled = true
 # If enabled, a user will be required to confirm any email change on both the old, and new email
 # addresses. If disabled, only the new email is required to confirm.
 double_confirm_changes = true
@@ -272,8 +272,8 @@ subject = "{{ if eq (print .Data.locale) \"en\" }}Your HAPPA email has changed{{
 content_path = "./supabase/templates/email_changed_notification.html"
 
 [auth.sms]
-# Allow/disallow new user signups via SMS to your project.
-enable_signup = false
+# Allow/disallow the SMS provider (sign up and sign in). Was enable_signup (deprecated in CLI v4).
+enabled = false
 # If enabled, users need to confirm their phone number before signing in.
 enable_confirmations = false
 # Template for sending OTP to users
