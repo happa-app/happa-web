@@ -1448,7 +1448,8 @@
       "chore_approved": "{actor} ha dado el visto bueno a «{title}».",
       "message": "{actor}: {body}",
       "roulette_chosen": "{actor} ha girado la ruleta y te ha tocado a ti.",
-      "roulette_chosen_titled": "{actor} ha girado la ruleta para «{title}» y te ha tocado a ti."
+      "roulette_chosen_titled": "{actor} ha girado la ruleta para «{title}» y te ha tocado a ti.",
+      "chore_digest": "{hasToday, select, true {Hoy te toca {today}. } other {}}{hasWeek, select, true {Esta semana te toca {week}. } other {}}{hasMonth, select, true {Este mes te toca {month}. } other {}}{hasRemindWeek, select, true {No te olvides: esta semana te toca {remindWeek}. } other {}}{hasRemindMonth, select, true {No te olvides: este mes te toca {remindMonth}. } other {}}{hasOverdue, select, true {{overdueCount, plural, one {Se te quedó sin hacer {overdue}. } other {Se te quedaron sin hacer {overdue}. }}} other {}}"
     },
     "categories": {
       "expenses": "Gastos y pagos",
@@ -1458,9 +1459,19 @@
     },
     "settings": {
       "title": "Ajustes de avisos",
-      "subtitle": "Elige qué te llega al móvil. En la app siempre verás todos los avisos.",
+      "subtitle": "Elige qué te llega al móvil y cuántos avisos de tareas quieres cada mañana.",
       "categoriesTitle": "Qué te llega al móvil",
       "categoriesHint": "Vale para todos los dispositivos donde tengas los avisos activados.",
+      "choreRemindersTitle": "Avisos de lo que te toca",
+      "choreRemindersHint": "Cada mañana, con tus tareas del día, de la semana o del mes. En la app y en el móvil.",
+      "choreReminderLevels": {
+        "all": "Todos",
+        "allHint": "El aviso, los «no te olvides» y las que se quedaron sin hacer",
+        "due": "Solo el aviso",
+        "dueHint": "El del día, el de la semana o el del mes",
+        "none": "Ninguno",
+        "noneHint": "Tus tareas siguen en Inicio"
+      },
       "save": "Guardar",
       "saving": "Guardando…",
       "saved": "Guardado"

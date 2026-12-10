@@ -17,6 +17,12 @@ function day(isoDate: string | undefined, locale: string): string {
   );
 }
 
+// ["Baño", "Basura"] → "«Baño» y «Basura»" / "“Baño” and “Basura”" ("" si no hay ninguna)
+function titles(list: string[] | undefined, locale: string): string {
+  const [open, close] = locale === "en" ? ["“", "”"] : ["«", "»"];
+  return new Intl.ListFormat(locale, { type: "conjunction" }).format((list ?? []).map((title) => `${open}${title}${close}`));
+}
+
 // someone: cómo llamar a quien lo hizo si no se sabe (cuenta borrada)
 export function notificationPhrase(
   notification: { type: NotificationType; data: NotificationData },
@@ -57,6 +63,26 @@ export function notificationPhrase(
     case "roulette_chosen":
       // Con "qué toca" (migración 30), el aviso lo dice
       return d.title ? { key: "types.roulette_chosen_titled", values: { actor, title: d.title } } : { key, values: { actor } };
+    case "chore_digest": {
+      // Una frase por grupo; el mensaje enseña solo las que tienen tareas (has… = "true")
+      const groups = {
+        today: d.today,
+        week: d.week,
+        month: d.month,
+        remindWeek: d.remind_week,
+        remindMonth: d.remind_month,
+        overdue: d.overdue,
+      };
+      const values: Record<string, string | number> = {};
+      for (const [name, list] of Object.entries(groups)) {
+        values[name] = titles(list, locale);
+        // today → hasToday, remindWeek → hasRemindWeek...
+        values[`has${name[0].toUpperCase()}${name.slice(1)}`] = list?.length ? "true" : "false";
+      }
+      // «Se te quedó» / «Se te quedaron»
+      values.overdueCount = d.overdue?.length ?? 0;
+      return { key, values };
+    }
   }
 }
 

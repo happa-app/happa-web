@@ -222,6 +222,29 @@ export type Database = {
           },
         ]
       }
+      chore_reminder_settings: {
+        Row: {
+          level: Database["public"]["Enums"]["chore_reminder_level"]
+          user_id: string
+        }
+        Insert: {
+          level?: Database["public"]["Enums"]["chore_reminder_level"]
+          user_id: string
+        }
+        Update: {
+          level?: Database["public"]["Enums"]["chore_reminder_level"]
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chore_reminder_settings_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       chore_rotation: {
         Row: {
           chore_id: string
@@ -1879,6 +1902,16 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      chore_morning_kind: {
+        Args: {
+          p_anytime: boolean
+          p_due_by: string
+          p_due_on: string
+          p_frequency: Database["public"]["Enums"]["chore_frequency"]
+          p_today: string
+        }
+        Returns: string
+      }
       chore_occurs_on: {
         Args: {
           p_anytime: boolean
@@ -1920,6 +1953,10 @@ export type Database = {
         Returns: undefined
       }
       chores_generate: { Args: { p_household: string }; Returns: number }
+      chores_morning: {
+        Args: { p_secret: string; p_today?: string }
+        Returns: number
+      }
       chores_redo_rotations: {
         Args: { p_from: string; p_household: string }
         Returns: undefined
@@ -2444,6 +2481,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      set_chore_reminder_level: {
+        Args: { p_level: Database["public"]["Enums"]["chore_reminder_level"] }
+        Returns: undefined
+      }
       set_notification_preference: {
         Args: {
           p_category: Database["public"]["Enums"]["notification_category"]
@@ -2601,6 +2642,7 @@ export type Database = {
       account_type: "resident" | "professional"
       chore_assignment: "fixed" | "rotation" | "free"
       chore_frequency: "once" | "daily" | "weekly" | "monthly"
+      chore_reminder_level: "all" | "due" | "none"
       chore_status: "pending" | "review" | "done"
       conversation_kind: "tenants" | "landlord" | "listing" | "debts"
       expense_source: "manual" | "shopping" | "recurring" | "landlord"
@@ -2620,6 +2662,7 @@ export type Database = {
         | "chore_approved"
         | "message"
         | "roulette_chosen"
+        | "chore_digest"
       push_state: "none" | "pending" | "sent" | "failed"
       recurring_frequency: "weekly" | "monthly" | "yearly"
       schedule_kind: "class" | "work" | "away"
@@ -2757,6 +2800,7 @@ export const Constants = {
       account_type: ["resident", "professional"],
       chore_assignment: ["fixed", "rotation", "free"],
       chore_frequency: ["once", "daily", "weekly", "monthly"],
+      chore_reminder_level: ["all", "due", "none"],
       chore_status: ["pending", "review", "done"],
       conversation_kind: ["tenants", "landlord", "listing", "debts"],
       expense_source: ["manual", "shopping", "recurring", "landlord"],
@@ -2776,6 +2820,7 @@ export const Constants = {
         "chore_approved",
         "message",
         "roulette_chosen",
+        "chore_digest",
       ],
       push_state: ["none", "pending", "sent", "failed"],
       recurring_frequency: ["weekly", "monthly", "yearly"],

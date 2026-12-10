@@ -5,6 +5,7 @@
 // Variables (en .env.local y en Vercel):
 //   NEXT_PUBLIC_VAPID_PUBLIC_KEY · VAPID_PRIVATE_KEY · VAPID_SUBJECT · PUSH_DISPATCH_SECRET
 // Se generan con: node scripts/push-keys.mjs
+// Aparte, CRON_SECRET (lo pide /api/cron/tareas, el cron de los avisos de tareas): openssl rand -hex 32
 import type { PushKeys } from "./webpush";
 
 export type PushConfig = PushKeys & { secret: string };

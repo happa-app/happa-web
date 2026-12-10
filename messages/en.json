@@ -1448,7 +1448,8 @@
       "chore_approved": "{actor} approved “{title}”.",
       "message": "{actor}: {body}",
       "roulette_chosen": "{actor} spun the wheel and it landed on you.",
-      "roulette_chosen_titled": "{actor} spun the wheel for “{title}” and it landed on you."
+      "roulette_chosen_titled": "{actor} spun the wheel for “{title}” and it landed on you.",
+      "chore_digest": "{hasToday, select, true {Today it's your turn for {today}. } other {}}{hasWeek, select, true {This week it's your turn for {week}. } other {}}{hasMonth, select, true {This month it's your turn for {month}. } other {}}{hasRemindWeek, select, true {Don't forget: this week it's your turn for {remindWeek}. } other {}}{hasRemindMonth, select, true {Don't forget: this month it's your turn for {remindMonth}. } other {}}{hasOverdue, select, true {You didn't get to {overdue}. } other {}}"
     },
     "categories": {
       "expenses": "Expenses and payments",
@@ -1458,9 +1459,19 @@
     },
     "settings": {
       "title": "Notification settings",
-      "subtitle": "Choose what reaches your phone. In the app you'll always see every notification.",
+      "subtitle": "Choose what reaches your phone and how many chore reminders you get each morning.",
       "categoriesTitle": "What reaches your phone",
       "categoriesHint": "Applies to every device where you've turned notifications on.",
+      "choreRemindersTitle": "Reminders about your chores",
+      "choreRemindersHint": "Every morning, with your chores for the day, week or month. In the app and on your phone.",
+      "choreReminderLevels": {
+        "all": "All",
+        "allHint": "The heads-up, the “don't forget” reminders and the ones left undone",
+        "due": "Just the heads-up",
+        "dueHint": "The one for the day, the week or the month",
+        "none": "None",
+        "noneHint": "Your chores are still on Home"
+      },
       "save": "Save",
       "saving": "Saving…",
       "saved": "Saved"
