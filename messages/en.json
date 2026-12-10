@@ -68,7 +68,7 @@
     "about": {
       "shopping": "One shared list that everyone sees straight away. Tick what's already in the trolley or add something.",
       "expenses": "Note down who pays for what. Happa does the sums and says who owes whom.",
-      "chores": "Turns rotate on their own. If it's someone's turn while they're away, it's skipped and they make it up when they're back.",
+      "chores": "Turns rotate on their own. If it's someone's turn while they're away, they're skipped and it goes to the next person.",
       "roulette": "Nobody wants to take the rubbish out? Let the roulette decide, truly at random.",
       "chat": "A chat just for the household, with polls so you can decide without arguing.",
       "schedules": "Everyone's classes, work and trips, so you know who's home before texting “anyone in?”."
@@ -112,7 +112,7 @@
       "trash": "Take the rubbish out",
       "trashWho": "Bruno has already done it",
       "bathroom": "Clean the bathroom",
-      "bathroomWho": "Carla is away: it's skipped and she makes it up when she's back",
+      "bathroomWho": "Carla is away: she's skipped and it goes to the next person",
       "rotation": "Dishwashing turns",
       "days": {
         "d1": "Mon",
@@ -1246,7 +1246,7 @@
       "moveDown": "Move {name} down",
       "remove": "Remove {name} from the turns",
       "add": "Add",
-      "rotationHint": "Everyone takes a turn in order. If someone is away that day, they're skipped and get the next turn when they're back.",
+      "rotationHint": "Everyone takes a turn in order. If someone is away that day, they're skipped and it goes to the next person; when they're back, they rejoin in order.",
       "freeHint": "Nobody is assigned: anyone can take it from the chores list.",
       "effort": "Effort",
       "effortHint": "Helps you see whether the split is fair.",
