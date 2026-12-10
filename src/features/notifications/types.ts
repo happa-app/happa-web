@@ -12,6 +12,7 @@ export const NOTIFICATION_TYPES = [
   "chore_approved",
   "message",
   "roulette_chosen",
+  "chore_digest",
 ] as const;
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number];
 
@@ -32,6 +33,13 @@ export type NotificationData = {
   title?: string;
   due_on?: string;
   body?: string;
+  // chore_digest (migración 33): títulos de las tareas de esta mañana, por frase del aviso
+  today?: string[];
+  week?: string[];
+  month?: string[];
+  remind_week?: string[];
+  remind_month?: string[];
+  overdue?: string[];
 };
 
 export type AppNotification = {
