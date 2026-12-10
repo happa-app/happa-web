@@ -2481,6 +2481,16 @@ export type Database = {
         }
         Returns: undefined
       }
+      save_notification_settings: {
+        Args: {
+          p_chat: boolean
+          p_chore_level: Database["public"]["Enums"]["chore_reminder_level"]
+          p_chores: boolean
+          p_expenses: boolean
+          p_shopping: boolean
+        }
+        Returns: undefined
+      }
       set_chore_reminder_level: {
         Args: { p_level: Database["public"]["Enums"]["chore_reminder_level"] }
         Returns: undefined
@@ -2663,6 +2673,8 @@ export type Database = {
         | "message"
         | "roulette_chosen"
         | "chore_digest"
+        | "chore_created"
+        | "chore_turns_redone"
       push_state: "none" | "pending" | "sent" | "failed"
       recurring_frequency: "weekly" | "monthly" | "yearly"
       schedule_kind: "class" | "work" | "away"
@@ -2821,6 +2833,8 @@ export const Constants = {
         "message",
         "roulette_chosen",
         "chore_digest",
+        "chore_created",
+        "chore_turns_redone",
       ],
       push_state: ["none", "pending", "sent", "failed"],
       recurring_frequency: ["weekly", "monthly", "yearly"],

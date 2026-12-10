@@ -38,15 +38,18 @@ export async function markAllNotificationsRead(formData: FormData) {
 export async function savePreferences(_prev: NotificationsActionState, formData: FormData): Promise<NotificationsActionState> {
   const level = choreReminderLevel.safeParse(formData.get("choreReminders"));
   if (!level.success) return { status: "error" };
+  const on = (category: (typeof NOTIFICATION_CATEGORIES)[number]) => formData.get(category) === "on";
   const supabase = await createClient();
-  const results = await Promise.all([
-    ...NOTIFICATION_CATEGORIES.map((category) =>
-      supabase.rpc("set_notification_preference", { p_category: category, p_push: formData.get(category) === "on" }),
-    ),
-    supabase.rpc("set_chore_reminder_level", { p_level: level.data }),
-  ]);
-  if (results.some((r) => r.error)) {
-    console.error("[avisos] no se pudieron guardar las preferencias:", results.find((r) => r.error)?.error);
+  // Una sola llamada (migración 35): o se guarda todo o nada
+  const { error } = await supabase.rpc("save_notification_settings", {
+    p_expenses: on("expenses"),
+    p_shopping: on("shopping"),
+    p_chores: on("chores"),
+    p_chat: on("chat"),
+    p_chore_level: level.data,
+  });
+  if (error) {
+    console.error("[avisos] no se pudieron guardar las preferencias:", error);
     return { status: "error" };
   }
   return { status: "done" };

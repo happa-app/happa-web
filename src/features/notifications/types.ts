@@ -13,6 +13,8 @@ export const NOTIFICATION_TYPES = [
   "message",
   "roulette_chosen",
   "chore_digest",
+  "chore_created",
+  "chore_turns_redone",
 ] as const;
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number];
 

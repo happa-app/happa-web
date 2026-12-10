@@ -55,6 +55,9 @@ export function notificationPhrase(
     case "chore_reassigned":
     case "chore_reopened":
       return { key, values: { actor, title: d.title ?? "", date: day(d.due_on, locale) } };
+    case "chore_turns_redone":
+      return { key, values: { title: d.title ?? "", date: day(d.due_on, locale) } };
+    case "chore_created":
     case "chore_to_approve":
     case "chore_approved":
       return { key, values: { actor, title: d.title ?? "" } };

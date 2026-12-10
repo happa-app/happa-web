@@ -51,3 +51,32 @@ test("chore_digest: en español, varias atrasadas van en plural", () => {
   assert.equal(t(one.key as "types.chore_digest", one.values).trimEnd(), "Se te quedó sin hacer «Baño».");
   assert.equal(t(two.key as "types.chore_digest", two.values).trimEnd(), "Se te quedaron sin hacer «Baño» y «Basura».");
 });
+
+test("chore_created: quién la ha creado y cuál", () => {
+  const messages = JSON.parse(readFileSync(new URL("../../../messages/es.json", import.meta.url), "utf8"));
+  const t = createTranslator({ locale: "es", messages, namespace: "Notifications" });
+  const { key, values } = notificationPhrase({ type: "chore_created", data: { actor: "Ana", title: "Bajar la basura" } }, "es", "Alguien");
+  assert.equal(t(key as "types.chore_created", values), "Ana ha creado una tarea nueva: «Bajar la basura».");
+});
+
+test("chore_turns_redone: la tarea y el primer día que te toca", () => {
+  const messages = JSON.parse(readFileSync(new URL("../../../messages/es.json", import.meta.url), "utf8"));
+  const t = createTranslator({ locale: "es", messages, namespace: "Notifications" });
+  const { key, values } = notificationPhrase(
+    { type: "chore_turns_redone", data: { actor: "Bruno", title: "Fregar los platos", due_on: "2026-12-11" } },
+    "es",
+    "Alguien",
+  );
+  assert.equal(t(key as "types.chore_turns_redone", values), "Se han rehecho los turnos de «Fregar los platos»: te toca el vie, 11 dic.");
+});
+
+test("chore_turns_redone: en inglés", () => {
+  const messages = JSON.parse(readFileSync(new URL("../../../messages/en.json", import.meta.url), "utf8"));
+  const t = createTranslator({ locale: "en", messages, namespace: "Notifications" });
+  const { key, values } = notificationPhrase(
+    { type: "chore_turns_redone", data: { title: "Dishes", due_on: "2026-12-11" } },
+    "en",
+    "Someone",
+  );
+  assert.equal(t(key as "types.chore_turns_redone", values), "The turns for “Dishes” were redone: you're up on Fri, Dec 11.");
+});
