@@ -43,7 +43,7 @@ export type Chore = {
   assignment: ChoreAssignment;
   // Solo en "fija"
   assigneeId: string | null;
-  // Solo en "por turnos": en orden. owed = se saltó su turno por una ausencia y le toca al volver.
+  // Solo en "por turnos": en orden. owed: sin uso desde la migración 37 (quien está fuera se salta sin deuda), siempre false.
   rotation: { userId: string; owed: boolean }[];
   requiresApproval: boolean;
 };

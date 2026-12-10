@@ -68,7 +68,7 @@
     "about": {
       "shopping": "Una lista común que todos ven al momento. Marca lo que ya está en el carro o apunta algo.",
       "expenses": "Apuntad quién paga qué. Happa hace las cuentas y dice quién debe a quién.",
-      "chores": "Los turnos rotan solos. Si a alguien le toca estando fuera, se salta y la recupera al volver.",
+      "chores": "Los turnos rotan solos. Si a alguien le toca estando fuera, se salta y le toca al siguiente.",
       "roulette": "¿Nadie quiere bajar la basura? Que decida la ruleta, al azar de verdad.",
       "chat": "Un chat solo para la casa, con votaciones para decidir sin discutir.",
       "schedules": "Las clases, el trabajo y los viajes de cada uno, para saber quién está en casa antes de escribir «¿hay alguien?»."
@@ -112,7 +112,7 @@
       "trash": "Sacar la basura",
       "trashWho": "Bruno ya la ha hecho",
       "bathroom": "Limpiar el baño",
-      "bathroomWho": "Carla está fuera: se salta y la recupera al volver",
+      "bathroomWho": "Carla está fuera: se salta y le toca al siguiente",
       "rotation": "Turnos de fregar",
       "days": {
         "d1": "Lun",
@@ -1246,7 +1246,7 @@
       "moveDown": "Bajar a {name}",
       "remove": "Quitar a {name} de los turnos",
       "add": "Añadir",
-      "rotationHint": "Le toca a cada uno por orden. Si alguien está de ausencia ese día, se salta y le toca al volver.",
+      "rotationHint": "Le toca a cada uno por orden. Si alguien está de ausencia ese día, se salta y le toca al siguiente; al volver, sigue por orden.",
       "freeHint": "Nadie la tiene asignada: cualquiera puede quedársela desde la lista de tareas.",
       "effort": "Esfuerzo",
       "effortHint": "Sirve para ver si el reparto es justo.",
