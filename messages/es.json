@@ -29,6 +29,8 @@
       "title": "Instálala en tu móvil",
       "intro": "Happa es una web que se instala como una app: sin pasar por la tienda de apps, con su icono en la pantalla de inicio y avisos en el móvil.",
       "button": "Instalar Happa",
+      "buttonShort": "Instalar",
+      "how": "Cómo instalarla",
       "installed": "Happa ya está instalada. Ábrela desde su icono en la pantalla de inicio.",
       "ios": {
         "share": "En Safari, pulsa el botón Compartir <icon></icon> de la barra de abajo.",

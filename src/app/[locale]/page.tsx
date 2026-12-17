@@ -6,6 +6,7 @@
 import { Bricolage_Grotesque } from "next/font/google";
 import { getTranslations } from "next-intl/server";
 import { Logo } from "@/components/brand/Logo";
+import { InstallButton } from "@/components/pwa/InstallButton";
 import { InstallGuide } from "@/components/pwa/InstallGuide";
 import { ShareButton, Tour } from "@/features/demo";
 import { LegalLinks } from "@/features/legal";
@@ -42,10 +43,13 @@ export default async function LandingPage() {
         <div className={styles.hero}>
           <h1 className={styles.tagline}>{t("tagline")}</h1>
           <p className={styles.description}>{t("description")}</p>
-          {/* Un enlace normal (no Link): solo baja hasta la demo, en esta misma página */}
-          <a href="#demo" className={`${styles.action} ${styles.primary}`}>
-            {t("tryDemo")}
-          </a>
+          <div className={styles.actions}>
+            {/* Un enlace normal (no Link): solo baja hasta la demo, en esta misma página */}
+            <a href="#demo" className={`${styles.action} ${styles.primary}`}>
+              {t("tryDemo")}
+            </a>
+            <InstallButton className={`${styles.action} ${styles.secondary}`} />
+          </div>
           {SIGNUP_CLOSED ? <p className={styles.soon}>{t("soon")}</p> : null}
         </div>
       </Tour>

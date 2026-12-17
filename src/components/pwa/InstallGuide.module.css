@@ -5,6 +5,8 @@
   padding: var(--space-6) var(--space-5);
   border-radius: var(--radius-lg);
   background: var(--color-brand-soft);
+  /* Al llegar con "Cómo instalarla", que no quede pegada al borde */
+  scroll-margin-top: var(--space-6);
 }
 
 .title {

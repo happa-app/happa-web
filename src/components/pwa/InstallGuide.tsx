@@ -7,82 +7,31 @@
 // Para saber todo eso hay que preguntar al navegador, que en el servidor no existe: hasta que se sabe,
 // no se pinta nada (así en la app instalada no aparece para luego desaparecer).
 import { useTranslations } from "next-intl";
-import { useEffect, useState, useSyncExternalStore } from "react";
 import { ShareIcon } from "@/components/brand/Icons";
-import { isIos, isStandalone } from "@/lib/pwa/device";
+import { install, useInstall } from "@/lib/pwa/install";
 import styles from "./InstallGuide.module.css";
 
-// El evento que lanza Chrome cuando la web se puede instalar. No está en los tipos de TypeScript porque
-// no es un estándar (Safari y Firefox no lo tienen).
-type InstallPromptEvent = Event & {
-  prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
-};
-
-type Platform = "unknown" | "standalone" | "ios" | "other";
-
-// Si se instala con la página abierta, el modo de pantalla cambia: hay que volver a mirar
-function subscribe(onChange: () => void) {
-  const query = window.matchMedia("(display-mode: standalone)");
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-}
-
-function getPlatform(): Platform {
-  if (isStandalone()) return "standalone";
-  return isIos() ? "ios" : "other";
-}
-
-function getServerPlatform(): Platform {
-  return "unknown";
-}
+// Adonde baja "Cómo instalarla" (InstallButton)
+export const INSTALL_GUIDE_ID = "instalar";
 
 export function InstallGuide() {
   const t = useTranslations("Landing.install");
-  const platform = useSyncExternalStore(subscribe, getPlatform, getServerPlatform);
-  const [prompt, setPrompt] = useState<InstallPromptEvent | null>(null);
-  const [installed, setInstalled] = useState(false);
+  const status = useInstall();
 
-  useEffect(() => {
-    // Chrome avisa de que se puede instalar. preventDefault evita su aviso propio: lo ofrece nuestro botón.
-    const onPrompt = (event: Event) => {
-      event.preventDefault();
-      setPrompt(event as InstallPromptEvent);
-    };
-    const onInstalled = () => {
-      setPrompt(null);
-      setInstalled(true);
-    };
-    window.addEventListener("beforeinstallprompt", onPrompt);
-    window.addEventListener("appinstalled", onInstalled);
-    return () => {
-      window.removeEventListener("beforeinstallprompt", onPrompt);
-      window.removeEventListener("appinstalled", onInstalled);
-    };
-  }, []);
-
-  if (platform === "unknown" || platform === "standalone") return null;
-
-  async function install() {
-    if (!prompt) return;
-    await prompt.prompt();
-    // El evento solo sirve una vez: si dice que no, Chrome lo volverá a lanzar más adelante
-    await prompt.userChoice;
-    setPrompt(null);
-  }
+  if (status === "unknown" || status === "standalone") return null;
 
   return (
-    <section className={styles.install} aria-labelledby="install-title">
+    <section id={INSTALL_GUIDE_ID} className={styles.install} aria-labelledby="install-title">
       <h2 id="install-title" className={styles.title}>
         {t("title")}
       </h2>
       <p className={styles.intro}>{t("intro")}</p>
 
-      {installed ? (
+      {status === "installed" ? (
         <p className={styles.done} role="status">
           {t("installed")}
         </p>
-      ) : platform === "ios" ? (
+      ) : status === "ios" ? (
         // Cada frase va en un <span>: el <li> es flex y, sin él, el texto partido por el icono
         // se repartiría en columnas
         <ol className={styles.steps}>
@@ -104,7 +53,7 @@ export function InstallGuide() {
             <span>{t("ios.confirm")}</span>
           </li>
         </ol>
-      ) : prompt ? (
+      ) : status === "ready" ? (
         <button type="button" className={styles.button} onClick={install}>
           {t("button")}
         </button>

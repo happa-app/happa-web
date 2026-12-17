@@ -29,6 +29,8 @@
       "title": "Install it on your phone",
       "intro": "Happa is a website you install like an app: no app store, with its own icon on your home screen and notifications on your phone.",
       "button": "Install Happa",
+      "buttonShort": "Install",
+      "how": "How to install",
       "installed": "Happa is installed. Open it from its icon on your home screen.",
       "ios": {
         "share": "In Safari, tap the Share button <icon></icon> in the bottom bar.",
