@@ -1,14 +1,15 @@
-/* La demo de la portada: un escenario con la app y, al lado, el texto.
-   Móvil primero: todo en una columna (titular, pestañas, la frase y la pantalla). A partir de 900px, dos
-   mitades: el texto se desplaza y el escenario se queda fijo. */
-.split {
+/* La parte de arriba de la portada: el titular, el piso en 3D y la pantalla del cuarto elegido.
+   Móvil primero: todo en una columna. A partir de 1000px, el texto y la pantalla a la izquierda y el piso
+   a la derecha (el mismo número que WIDE en House.tsx). */
+.tour {
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
-  padding: 0 var(--space-4);
+  padding: 0 var(--gutter) var(--space-10);
+  background: var(--color-house-ground);
 }
 
-.reading {
+.intro {
   display: flex;
   flex-direction: column;
 }
@@ -16,114 +17,167 @@
 .demo {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
-  /* Al llegar con el botón "Probar la demo", que el título no quede pegado al borde */
-  scroll-margin-top: var(--space-6);
-}
-
-.heading {
-  display: flex;
-  flex-direction: column;
   gap: var(--space-2);
+  /* Al llegar con "Probar la demo", que no quede pegado al borde */
+  scroll-margin-top: var(--space-4);
 }
 
-.title {
-  font-family: var(--font-display), var(--font-sans);
-  font-size: clamp(1.75rem, 6vw, 2.25rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+.hint {
+  max-width: 36ch;
+  font-weight: 600;
 }
 
-.intro {
-  max-width: 40ch;
-  color: var(--color-text-muted);
-  font-size: var(--text-lg);
+/* ───────────── El piso ───────────── */
+/* container-type: los carteles miden su subida en "cqw" (centésimas del ancho del piso) */
+.house {
+  position: relative;
+  width: calc(100% + var(--gutter) * 2);
+  margin: 0 calc(var(--gutter) * -1);
+  /* La proporción del viewBox de NARROW_CAMERA (plan.ts) */
+  aspect-ratio: 516 / 458;
+  container-type: inline-size;
 }
 
-/* ───────────── Capítulos (en el móvil, pestañas en fila) ───────────── */
-.chapters {
+.drawing {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.room {
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+
+/* En SVG, los px de un transform son unidades del dibujo */
+.roomRaised.roomHover {
+  transform: translateY(-4px);
+}
+
+.roomRaised.roomActive {
+  transform: translateY(-13px);
+}
+
+.floor {
+  fill: var(--color-house-floor);
+  transition: fill 0.25s ease;
+}
+
+.roomHover .floor {
+  fill: var(--color-house-floor-hover);
+}
+
+.roomActive .floor {
+  fill: var(--color-fill);
+}
+
+/* Los carteles: encima del dibujo, cada uno en su sitio (left y top los pone House.tsx) */
+.labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.label {
+  position: absolute;
   display: flex;
-  gap: var(--space-5);
-  /* Si no caben, se deslizan de lado sin mover la página */
-  margin: 0 calc(var(--space-4) * -1);
-  padding: var(--space-1) var(--space-4);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.chapter {
-  flex-shrink: 0;
+  align-items: center;
   min-height: 44px;
   padding: 0;
   border: 0;
-  /* La raya de abajo: gruesa y del color de la sección cuando es la activa */
-  border-bottom: 4px solid transparent;
   background: none;
-  color: var(--color-text-muted);
-  font: inherit;
-  font-size: var(--text-lg);
-  font-weight: 600;
-  text-align: left;
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-
-.chapter:hover {
   color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  translate: -50% -50%;
+  transition: translate 0.4s cubic-bezier(0.2, 1.3, 0.4, 1);
 }
 
-.chapter:focus-visible {
+.labelInner {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.3em 0.8em 0.3em 0.6em;
+  border: 2px solid var(--color-text);
+  border-radius: 999px;
+  background: var(--color-surface);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.labelHover .labelInner {
+  background: var(--color-house-floor-hover);
+}
+
+/* El elegido: relleno y subido a la vez que su cuarto (--house-lift lo calcula House.tsx) */
+.labelActive {
+  z-index: 1;
+}
+
+.labelActive .labelInner {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.labelRaised.labelActive {
+  translate: -50% calc(-50% - var(--house-lift));
+}
+
+.label:focus-visible {
   outline: none;
+}
+
+.label:focus-visible .labelInner {
   box-shadow: var(--focus-ring);
 }
 
-.chapterActive {
-  border-bottom-color: var(--note);
-  color: var(--color-text);
+/* Late tres veces para que se vea que los cuartos se tocan */
+.labelHint .labelInner {
+  animation: knock 1.1s ease-out 3;
 }
 
-/* La frase de cada capítulo, en el móvil, sale fuera de la pestaña (.about) */
-.chapterText {
-  display: none;
+@keyframes knock {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-text) 50%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 16px color-mix(in srgb, var(--color-text) 0%, transparent);
+  }
 }
 
-.about {
-  max-width: 40ch;
-  /* Reserva sitio para tres líneas: al cambiar de pestaña la pantalla no salta */
-  min-height: 4.5em;
-  font-size: var(--text-lg);
-  line-height: 1.5;
+/* El icono de cada cuarto: en los carteles y en el título de la pantalla */
+.roomIcon {
+  display: inline-flex;
+  flex-shrink: 0;
 }
 
-/* ───────────── El escenario ───────────── */
-/* Un campo de color liso que coge un poco del color de la sección activa. color-mix lo calcula a partir
-   de las variables del tema, así que vale para claro y oscuro sin escribir ningún color a mano. */
-.stage {
-  display: grid;
-  place-items: center;
-  margin: 0 calc(var(--space-4) * -1);
-  padding: var(--space-8) var(--space-4);
-  background: color-mix(in srgb, var(--note) 24%, var(--color-bg));
-  transition: background-color 0.6s ease;
+.roomIcon svg {
+  width: 1.25em;
+  height: 1.25em;
 }
 
-/* La app: sin marco de móvil, solo su pantalla */
-.device {
+/* ───────────── La pantalla del cuarto elegido ───────────── */
+.panel {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  max-width: 360px;
-  height: 560px;
+  /* Alto fijo: al cambiar de cuarto, lo de debajo no salta */
+  height: 34rem;
   border-radius: 28px;
   background: var(--color-bg);
   overflow: hidden;
 }
 
-.deviceTop {
+.panelTop {
   display: flex;
   flex-direction: column;
-  padding: var(--space-6) var(--space-5) var(--space-3);
+  gap: var(--space-1);
+  padding: var(--space-5) var(--space-5) var(--space-3);
 }
 
 .household {
@@ -132,10 +186,18 @@
 }
 
 .screenTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   font-family: var(--font-display), var(--font-sans);
   font-size: var(--text-2xl);
   line-height: 1.15;
   letter-spacing: -0.02em;
+}
+
+.about {
+  max-width: 44ch;
+  color: var(--color-text-muted);
 }
 
 .screen {
@@ -143,6 +205,7 @@
   flex: 1;
   flex-direction: column;
   gap: var(--space-3);
+  min-height: 0;
   padding: var(--space-2) var(--space-4) var(--space-5);
   overflow-y: auto;
   animation: appear 0.35s ease;
@@ -613,104 +676,68 @@ label.row {
     animation: none;
   }
 
-  .stage,
-  .chapter {
+  .room,
+  .label,
+  .floor {
     transition: none;
+  }
+
+  .labelHint .labelInner {
+    animation: none;
   }
 }
 
-/* ───────────── Pantallas anchas: dos mitades ───────────── */
-@media (min-width: 900px) {
-  .split {
+/* ───────────── Pantallas anchas: el piso grande a la derecha ───────────── */
+@media (min-width: 1000px) {
+  .tour {
     display: grid;
-    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
-    gap: 0;
-    padding: 12px;
+    grid-template-columns: minmax(330px, 27vw) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: var(--space-6) var(--space-4);
+    min-height: calc(100svh - 72px);
+    padding-bottom: var(--space-8);
   }
 
-  .reading {
-    padding: 0 clamp(var(--space-6), 5vw, 5rem);
+  .intro {
+    grid-column: 1;
+  }
+
+  .panel {
+    grid-column: 1;
+    height: 31rem;
   }
 
   .demo {
-    gap: 0;
+    position: relative;
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
   }
 
-  .heading {
-    padding: 14svh 0 6svh;
+  /* La frase, abajo a la derecha del piso, donde el 3D deja hueco. En el plano no cabe: sale después. */
+  .hint {
+    position: absolute;
+    right: 0;
+    bottom: 6%;
+    z-index: 1;
+    max-width: 22ch;
+    text-align: right;
+    opacity: 0;
+    transition: opacity 0.4s ease;
   }
 
-  .title {
-    font-size: clamp(2rem, 3.2vw, 2.75rem);
-  }
-
-  /* Los capítulos pasan a ser bloques altos, uno debajo de otro. El que está en el centro de la pantalla
-     se lee entero; los demás quedan apagados. */
-  .chapters {
-    flex-direction: column;
-    gap: 0;
-    margin: 0;
-    padding: 0 0 22svh;
-    overflow: visible;
-  }
-
-  .chapter {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: var(--space-3);
-    min-height: 62svh;
-    padding: 0 0 0 var(--space-6);
-    border-bottom: 0;
-    border-left: 6px solid var(--color-border);
-    color: var(--color-text);
-    opacity: 0.32;
-    transition:
-      opacity 0.3s ease,
-      border-color 0.3s ease;
-  }
-
-  .chapter:hover {
-    opacity: 0.6;
-  }
-
-  .chapterActive,
-  .chapterActive:hover {
-    border-left-color: var(--note);
+  .hintShown {
     opacity: 1;
   }
 
-  .chapterTitle {
-    font-family: var(--font-display), var(--font-sans);
-    font-size: clamp(2.5rem, 4.6vw, 4rem);
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.03em;
+  /* Tan grande como quepa sin pasarse de alto de la pantalla. 524 / 352: el viewBox de WIDE_CAMERA (plan.ts) */
+  .house {
+    width: min(100%, calc((100svh - 110px) * 524 / 352));
+    aspect-ratio: 524 / 352;
+    margin: 0 0 0 auto;
   }
 
-  .chapterText {
-    display: block;
-    max-width: 30ch;
-    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
-    font-weight: 400;
-    line-height: 1.45;
-  }
-
-  .about {
-    display: none;
-  }
-
-  /* El escenario se queda pegado arriba mientras pasa el texto (position: sticky) */
-  .stage {
-    position: sticky;
-    top: 12px;
-    height: calc(100svh - 24px);
-    margin: 0;
-    padding: var(--space-6);
-    border-radius: var(--radius-lg);
-  }
-
-  .device {
-    height: min(620px, 100%);
+  .label {
+    font-size: clamp(1rem, 1.3vw, 1.3rem);
   }
 }

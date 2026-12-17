@@ -1,14 +1,14 @@
-"use client";
 // Ruleta: la misma rueda que usa la app. Aquí el azar lo pone el navegador; en la app, la base de datos.
+// Al girar avisa con onSpin, para que gire también la ruleta del piso (House). Sin "use client": solo la usa
+// Tour, que ya lo es, y así puede recibir una función como prop.
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { RouletteWheel, targetRotation } from "@/features/roulette";
+import { SPIN_MS } from "../plan";
 import styles from "./Demo.module.css";
 
-// Lo que tarda en pararse: lo mismo que la transición de la rueda (Roulette.module.css)
-const SPIN_MS = 4200;
 
-export function RouletteScene() {
+export function RouletteScene({ onSpin }: { onSpin?: () => void }) {
   const t = useTranslations("Demo.roulette");
   const you = useTranslations("Demo")("you");
   const names = [you, "Bruno", "Carla"];
@@ -28,6 +28,7 @@ export function RouletteScene() {
     setWinner(index);
     setRotation((current) => targetRotation(current, index, names.length, Math.random() * 0.6 - 0.3));
     setPhase("spinning");
+    onSpin?.();
     timer.current = setTimeout(() => setPhase("done"), reduced ? 0 : SPIN_MS);
   }
 

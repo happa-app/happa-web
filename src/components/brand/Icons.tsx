@@ -219,3 +219,12 @@ export function HelpIcon({ size = 22 }: Props) {
     </svg>
   );
 }
+
+// Instalar: una flecha hacia abajo, a una bandeja
+export function DownloadIcon({ size = 20 }: Props) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}

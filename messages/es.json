@@ -55,8 +55,8 @@
   },
   "Demo": {
     "title": "Pruébala aquí mismo",
-    "intro": "Un piso inventado, con Bruno y Carla de compañeros. Toca lo que quieras: no se guarda nada.",
-    "tabsLabel": "Qué quieres probar",
+    "intro": "Un piso de prueba con Bruno y Carla. Toca un cuarto: no se guarda nada.",
+    "tabsLabel": "Cuartos del piso",
     "household": "Piso de la calle Olmo",
     "you": "Tú",
     "tabs": {

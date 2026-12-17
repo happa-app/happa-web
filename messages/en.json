@@ -55,8 +55,8 @@
   },
   "Demo": {
     "title": "Try it right here",
-    "intro": "A made-up flat, with Bruno and Carla as flatmates. Tap anything you like: nothing is saved.",
-    "tabsLabel": "What do you want to try",
+    "intro": "A made-up flat with Bruno and Carla. Tap a room: nothing is saved.",
+    "tabsLabel": "Rooms in the flat",
     "household": "Elm Street flat",
     "you": "You",
     "tabs": {

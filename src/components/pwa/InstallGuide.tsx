@@ -7,7 +7,7 @@
 // Para saber todo eso hay que preguntar al navegador, que en el servidor no existe: hasta que se sabe,
 // no se pinta nada (así en la app instalada no aparece para luego desaparecer).
 import { useTranslations } from "next-intl";
-import { ShareIcon } from "@/components/brand/Icons";
+import { DownloadIcon, ShareIcon } from "@/components/brand/Icons";
 import { install, useInstall } from "@/lib/pwa/install";
 import styles from "./InstallGuide.module.css";
 
@@ -55,6 +55,7 @@ export function InstallGuide() {
         </ol>
       ) : status === "ready" ? (
         <button type="button" className={styles.button} onClick={install}>
+          <DownloadIcon />
           {t("button")}
         </button>
       ) : (

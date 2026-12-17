@@ -1,8 +1,8 @@
-/* Portada. Primero para el móvil. Las dos mitades de arriba (titular + demo) las coloca
+/* Portada. Primero para el móvil. Arriba, el titular y el piso los coloca
    features/demo/components/Demo.module.css; aquí va lo que hay dentro y lo que viene después. */
 .page {
   /* Un solo par de márgenes para todo lo que va a todo el ancho */
-  --gutter: clamp(var(--space-4), 5vw, 5rem);
+  --gutter: clamp(var(--space-4), 4.5vw, 4rem);
 }
 
 /* ───────────── Barra de arriba: logo y cuenta ───────────── */
@@ -11,7 +11,8 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-4) 0;
+  padding: var(--space-4) var(--gutter);
+  background: var(--color-house-ground);
 }
 
 .account {
@@ -26,7 +27,7 @@
   align-items: center;
   min-height: 40px;
   padding: 0 var(--space-3);
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
   font-size: var(--text-sm);
   font-weight: 600;
   text-decoration: none;
@@ -38,10 +39,11 @@
 }
 
 .loginLink:hover {
-  background: var(--color-brand-soft);
+  background: var(--color-house-floor-hover);
 }
 
 .signupLink {
+  padding: 0 var(--space-4);
   background: var(--color-fill);
   color: var(--color-on-accent);
 }
@@ -62,21 +64,21 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-5);
-  padding: var(--space-8) 0 var(--space-10);
+  padding-top: var(--space-4);
 }
 
-/* Lo que más se ve de toda la página: muy grande, apretado y en dos líneas como mucho */
+/* Lo que más se ve de toda la página: muy grande, apretado y en dos líneas */
 .tagline {
   font-family: var(--font-display), var(--font-sans);
-  font-size: clamp(3rem, 13vw, 4.5rem);
+  font-size: clamp(2.75rem, 12.5vw, 4.6rem);
   font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
 .description {
-  max-width: 32ch;
+  max-width: 34ch;
   font-size: var(--text-lg);
   line-height: 1.5;
 }
@@ -87,50 +89,26 @@
   font-size: var(--text-sm);
 }
 
-/* Al cargar, el titular, la frase y el botón suben uno detrás de otro. Es la única animación que no
-   responde a algo que hace la persona. */
-.hero > * {
-  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-}
-
-.hero > :nth-child(2) {
-  animation-delay: 0.08s;
-}
-
-.hero > :nth-child(3) {
-  animation-delay: 0.16s;
-}
-
-.hero > :nth-child(4) {
-  animation-delay: 0.24s;
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero > * {
-    animation: none;
-  }
-}
-
 /* ───────────── Botones ───────────── */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
 .action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
   min-height: 52px;
-  padding: 0 var(--space-6);
+  padding: 0 var(--space-5);
   border: 0;
   border-radius: 999px;
   font: inherit;
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
   transition: transform 0.15s ease;
 }
@@ -145,13 +123,16 @@
   box-shadow: var(--focus-ring);
 }
 
-.primary {
-  background: var(--color-fill);
-  color: var(--color-on-accent);
+/* El principal: petróleo, el color del texto (en el tema oscuro se invierte solo) */
+.primary,
+.dark {
+  background: var(--color-text);
+  color: var(--color-bg);
 }
 
-.primary:hover {
-  background: var(--color-fill-strong);
+.primary:hover,
+.dark:hover {
+  background: var(--color-brand-strong);
 }
 
 .secondary {
@@ -160,29 +141,23 @@
 }
 
 .secondary:hover {
-  background: var(--color-brand-soft);
+  background: var(--color-house-floor-hover);
 }
 
 /* ───────────── Lo que va a todo el ancho ───────────── */
-.main {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(5rem, 14vw, 10rem);
-  padding: clamp(4rem, 10vw, 8rem) var(--gutter);
-}
-
-.section {
-  display: flex;
-  flex-direction: column;
+.band {
+  display: grid;
   gap: var(--space-8);
+  padding: clamp(4rem, 9vw, 7.5rem) var(--gutter);
 }
 
-.sectionTitle {
+.sectionTitle,
+.closingTitle {
   font-family: var(--font-display), var(--font-sans);
-  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-size: clamp(2.4rem, 9vw, 4.6rem);
   font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.03em;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
@@ -193,9 +168,13 @@
 }
 
 /* Cómo empezar: tres pasos en orden (una lista <ol> de verdad; el orden lo da la posición) */
+.start {
+  background: var(--color-bg);
+}
+
 .steps {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-8);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -205,27 +184,24 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  padding: var(--space-6);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-}
-
-/* El del medio, en el verde suave: los tres no son la misma tarjeta repetida */
-.step:nth-child(2) {
-  background: var(--color-brand-soft);
 }
 
 .stepTitle {
-  font-size: var(--text-xl);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display), var(--font-sans);
+  font-size: clamp(1.5rem, 5vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 
-/* ───────────── Cierre ───────────── */
+/* ───────────── Cierre (y el pie, del mismo verde) ───────────── */
 .closing {
-  display: grid;
-  gap: var(--space-6);
+  background: var(--color-fill);
+  color: var(--color-on-accent);
+}
+
+.closingTitle {
+  font-size: clamp(2.8rem, 12vw, 7rem);
 }
 
 .closingBody {
@@ -234,42 +210,43 @@
   gap: var(--space-6);
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
+/* Sobre el verde, el texto y los enlaces van oscuros en los dos temas */
+.closing .dark {
+  background: var(--color-band);
+  color: var(--color-band-ink);
+}
+
+.closing .secondary {
+  background: var(--color-band-ink);
+  color: var(--color-on-accent);
 }
 
 .footer {
-  padding: var(--space-6) var(--gutter) var(--space-8);
+  padding: 0 var(--gutter) var(--space-8);
+  background: var(--color-fill);
+}
+
+.footer nav {
+  justify-content: flex-start;
+  color: var(--color-on-accent);
 }
 
 /* ───────────── Pantallas anchas ───────────── */
-@media (min-width: 900px) {
-  /* El titular ocupa la primera pantalla entera, con la barra arriba y el texto centrado en lo que queda */
+@media (min-width: 1000px) {
   .hero {
-    justify-content: center;
-    gap: var(--space-6);
-    min-height: calc(100svh - 24px - 72px);
-    padding: 0 0 8svh;
+    gap: var(--space-5);
+    padding-top: var(--space-2);
   }
 
   .tagline {
-    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    font-size: clamp(3.2rem, 4.3vw, 5rem);
   }
 
-  .description {
-    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
-  }
-
-  .steps {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  /* El título a la izquierda y, a su altura, el texto y los botones a la derecha */
+  /* El título a la izquierda y, a su altura, lo demás a la derecha */
+  .start,
   .closing {
     grid-template-columns: 1fr 1fr;
     align-items: start;
-    gap: var(--space-10);
+    gap: var(--space-10) 4rem;
   }
 }
