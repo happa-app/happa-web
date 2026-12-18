@@ -49,6 +49,43 @@
   /* Compra: producto al pasar el ratón */
   --color-chip-hover: #ebe9e1;
 
+  /* Portada: el piso de la demo (features/demo/components/House.tsx). Cada material tiene tres tonos:
+     arriba (le da la luz), la cara de delante y la cara de la derecha (más oscura). */
+  --color-house-ground: #dcebe1;   /* fondo de la parte de arriba de la portada */
+  --color-house-plate: #12393f;    /* la base del piso: se ve entre los cuartos, como paredes */
+  --color-house-floor: #ffffff;
+  --color-house-floor-hover: #e4f3e8;
+  --color-house-slab-front: #b9cfc3;
+  --color-house-slab-side: #a3bdaf;
+  --color-house-wall-back: #1d4850;
+  --color-house-wall-side: #2c5b63;
+  --color-house-ink: #12393f;      /* fuegos, pomos, el centro de la ruleta */
+  --color-house-teal-1: #a5d6d1;
+  --color-house-teal-2: #7fbfba;
+  --color-house-teal-3: #5d9f9a;
+  --color-house-amber-1: #f3cf9b;
+  --color-house-amber-2: #e3a75f;
+  --color-house-amber-3: #c58a43;
+  --color-house-green-1: #8fcaa1;
+  --color-house-green-2: #69ae7e;
+  --color-house-green-3: #4f8f64;
+  --color-house-coral-1: #f6bfae;
+  --color-house-coral-2: #f0a08c;
+  --color-house-coral-3: #d27f69;
+  --color-house-white-1: #ffffff;
+  --color-house-white-2: #e6ece9;
+  --color-house-white-3: #cfdbd6;
+  --color-house-gold-1: #f7dc8c;
+  --color-house-gold-2: #e5bd52;
+  --color-house-gold-3: #c99d34;
+  --color-house-slate-1: #2c5b63;
+  --color-house-slate-2: #1d4850;
+  --color-house-slate-3: #12393f;
+  /* Franja de "Instálala" en la portada: fondo petróleo y texto claro */
+  --color-band: #12393f;
+  --color-band-ink: #f6f5f0;
+  --color-band-soft: #24505a;
+
   /* Tipografía */
   /* Geist la carga el layout; si fallara, se usa la fuente del sistema */
   --font-sans: var(--font-geist-sans, system-ui), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -124,6 +161,27 @@
   --color-review-soft: #1c2928;
   --color-review-border: #4a7d77;
   --color-chip-hover: #242626;
+
+  /* El piso de la portada: suelos grises y la base casi negra. Los muebles de color se quedan igual;
+     solo cambian los blancos y los oscuros, que si no brillarían o se perderían sobre el gris. */
+  --color-house-ground: #0b0c0c;   /* algo más oscuro que la pantalla de la app, para que se distinga */
+  --color-house-plate: #050606;
+  --color-house-floor: #2a2d2d;
+  --color-house-floor-hover: #343838;
+  --color-house-slab-front: #1b1d1d;
+  --color-house-slab-side: #151717;
+  --color-house-wall-back: #3a3f3f;
+  --color-house-wall-side: #474d4d;
+  --color-house-ink: #0f1414;
+  --color-house-white-1: #c9cecc;
+  --color-house-white-2: #a9afad;
+  --color-house-white-3: #8f9694;
+  --color-house-slate-1: #4a5354;
+  --color-house-slate-2: #3a4243;
+  --color-house-slate-3: #2c3334;
+  --color-band: #1b1d1d;
+  --color-band-ink: #ebeceb;
+  --color-band-soft: #2a2c2c;
 
   --shadow-card: 0 0 0 1px var(--color-border);
   --focus-ring: 0 0 0 3px rgb(105 174 126 / 70%);

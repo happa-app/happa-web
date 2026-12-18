@@ -1,11 +1,12 @@
 // Portada para quien no ha iniciado sesión (con sesión, el proxy lleva a /inicio).
-// Arriba, dos mitades: el titular y los capítulos de la demo a un lado, y la app (con datos inventados,
-// para tocar sin cuenta) al otro. Debajo, a todo el ancho: cómo empezar, cómo instalarla y el cierre.
+// Arriba, el titular y un piso en 3D que se toca para ver cada parte de la app (con datos inventados, sin
+// cuenta). Debajo, a todo el ancho: cómo empezar, cómo instalarla y el cierre.
 // Con el registro cerrado (SIGNUP_CLOSED, modo demo) desaparece todo lo de crear cuenta: queda la demo,
 // "Abrimos muy pronto" y un botón para compartirla.
 import { Bricolage_Grotesque } from "next/font/google";
 import { getTranslations } from "next-intl/server";
 import { Logo } from "@/components/brand/Logo";
+import { InstallButton } from "@/components/pwa/InstallButton";
 import { InstallGuide } from "@/components/pwa/InstallGuide";
 import { ShareButton, Tour } from "@/features/demo";
 import { LegalLinks } from "@/features/legal";
@@ -24,36 +25,45 @@ export default async function LandingPage() {
 
   return (
     <div className={`${styles.page} ${display.variable}`}>
-      <Tour>
-        <header className={styles.topbar}>
-          <Logo />
-          <nav className={styles.account} aria-label={t("accountLabel")}>
-            <Link href="/login" className={styles.loginLink}>
-              {t("loginShort")}
+      <header className={styles.topbar}>
+        <Logo />
+        <nav className={styles.account} aria-label={t("accountLabel")}>
+          <Link href="/login" className={styles.loginLink}>
+            {t("loginShort")}
+          </Link>
+          {SIGNUP_CLOSED ? null : (
+            <Link href="/registro" className={styles.signupLink}>
+              {t("signup")}
             </Link>
-            {SIGNUP_CLOSED ? null : (
-              <Link href="/registro" className={styles.signupLink}>
-                {t("signup")}
-              </Link>
-            )}
-          </nav>
-        </header>
+          )}
+        </nav>
+      </header>
 
+      <Tour>
         <div className={styles.hero}>
           <h1 className={styles.tagline}>{t("tagline")}</h1>
           <p className={styles.description}>{t("description")}</p>
-          {/* Un enlace normal (no Link): solo baja hasta la demo, en esta misma página */}
-          <a href="#demo" className={`${styles.action} ${styles.primary}`}>
-            {t("tryDemo")}
-          </a>
+          <div className={styles.actions}>
+            {SIGNUP_CLOSED ? (
+              // Un enlace normal (no Link): solo baja hasta el piso, en esta misma página
+              <a href="#demo" className={`${styles.action} ${styles.primary}`}>
+                {t("tryDemo")}
+              </a>
+            ) : (
+              <Link href="/registro" className={`${styles.action} ${styles.primary}`}>
+                {t("signup")}
+              </Link>
+            )}
+            <InstallButton className={`${styles.action} ${styles.secondary}`} />
+          </div>
           {SIGNUP_CLOSED ? <p className={styles.soon}>{t("soon")}</p> : null}
         </div>
       </Tour>
 
-      <main className={styles.main}>
+      <main>
         {/* "Cómo empezar" empieza por crear la cuenta: con el registro cerrado no tiene sentido */}
         {SIGNUP_CLOSED ? null : (
-          <section className={styles.section} aria-labelledby="steps-title">
+          <section className={`${styles.band} ${styles.start}`} aria-labelledby="steps-title">
             <h2 id="steps-title" className={styles.sectionTitle}>
               {t("steps.title")}
             </h2>
@@ -70,17 +80,17 @@ export default async function LandingPage() {
 
         <InstallGuide />
 
-        <section className={styles.closing} aria-labelledby="closing-title">
-          <h2 id="closing-title" className={styles.sectionTitle}>
+        <section className={`${styles.band} ${styles.closing}`} aria-labelledby="closing-title">
+          <h2 id="closing-title" className={styles.closingTitle}>
             {t(SIGNUP_CLOSED ? "closingClosed.title" : "closing.title")}
           </h2>
           <div className={styles.closingBody}>
             <p className={styles.text}>{t(SIGNUP_CLOSED ? "closingClosed.text" : "closing.text")}</p>
             <div className={styles.actions}>
               {SIGNUP_CLOSED ? (
-                <ShareButton className={`${styles.action} ${styles.primary}`} />
+                <ShareButton className={`${styles.action} ${styles.dark}`} />
               ) : (
-                <Link href="/registro" className={`${styles.action} ${styles.primary}`}>
+                <Link href="/registro" className={`${styles.action} ${styles.dark}`}>
                   {t("signup")}
                 </Link>
               )}
